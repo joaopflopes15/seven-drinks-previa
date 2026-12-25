@@ -6,6 +6,7 @@
 <title>Seven Drinks Delivery — Adega e Tabacaria (prévia demonstrativa)</title>
 <meta name="description" content="Prévia demonstrativa clicável da loja Seven Drinks Delivery, com dados fictícios: bebidas, petiscos, tabacaria, carrinho, Pix e assistente.">
 <meta name="theme-color" content="#ffc400">
+<meta name="generator" content="Seven Drinks Delivery sistema v2.6.0 atualizado em 25/12/2026">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -266,6 +267,25 @@ img{max-width:100%}
 .age-note{margin-top:.5rem;max-width:22rem;color:var(--dim);font-size:.92rem;line-height:1.45}
 .age-btns{margin-top:1.4rem;width:100%;max-width:22rem;display:grid;gap:.7rem}
 .age-btns .btn{width:100%;padding:.95rem;font-family:"Barlow Condensed","Barlow",sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;border-radius:.9rem}
+.version-foot{text-align:center;color:var(--dim);font-size:.78rem;padding:1.2rem 1rem 7.5rem}
+body.adm .version-foot,body.super .version-foot{padding-bottom:2.2rem}
+.season-layer{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.season-layer i{position:absolute;top:-4vh;border-radius:99px;opacity:.85;animation:season-fall linear infinite}
+@keyframes season-fall{to{transform:translateY(112vh) rotate(340deg)}}
+.stock-pill{position:absolute;left:.55rem;bottom:.55rem;z-index:2}
+.pcard .art-btn{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;border:0;cursor:pointer}
+.wa-msg{white-space:pre-wrap;text-align:left;background:#e7f6ec;border:1px solid #bfe6cd;border-radius:1rem;padding:.9rem 1rem;font-size:.92rem;line-height:1.5;color:#123524}
+.receipt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;line-height:1.55;background:#fff;border:1px dashed var(--border);border-radius:.8rem;padding:1rem;text-align:left;white-space:pre-wrap}
+.rate-row{display:flex;gap:.35rem;justify-content:center;margin-top:.6rem}
+.rate-row button{color:#ddd6c2;padding:.3rem}
+.rate-row button.on{color:#f5b800}
+.rate-row button.on svg{fill:#f5b800}
+.detail-art{position:relative;height:16rem;border-radius:1.4rem;background:linear-gradient(180deg,#fffdf4,#f7f1de);border:1px solid var(--border);overflow:hidden}
+.detail-art svg{position:absolute;inset:0;width:100%;height:100%}
+.thumb-row{display:flex;gap:.5rem;margin-top:.6rem}
+.thumb-row button{flex:1;height:4.2rem;border-radius:.9rem;border:2px solid var(--border);background:linear-gradient(180deg,#fffdf4,#f7f1de);position:relative;overflow:hidden;padding:0}
+.thumb-row button[aria-pressed="true"]{border-color:var(--yellow2)}
+.thumb-row svg{position:absolute;inset:0;width:100%;height:100%}
 
 /* ---------------- ADM da loja e ADM maior ---------------- */
 .adm-head{position:sticky;top:0;z-index:40;background:rgba(251,250,246,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
@@ -361,8 +381,8 @@ img{max-width:100%}
 .pdv-item small{color:var(--gold);font-weight:800}
 </style>
 </head>
-<body>
-<div class="ribbon"><span class="ribbon-dot"></span><span><strong>Prévia demonstrativa</strong> · Site da loja · dados fictícios, nada aqui é pedido real</span></div>
+<body class="loja">
+<div class="ribbon"><span class="ribbon-dot"></span><span><strong>Prévia demonstrativa</strong> · Site da loja · sistema v2.6.0 · atualizado em 25/12/2026 · dados fictícios, nada aqui é pedido real</span></div>
 <section class="age-gate" id="age" aria-label="Verificação de idade">
   <div class="logo" style="width:112px;height:112px" aria-label="Logo Seven Drinks Delivery">
     <span class="logo-word" style="font-size:21px">SEVEN</span>
@@ -383,6 +403,7 @@ img{max-width:100%}
     </div>
   </div>
 </section>
+<div class="season-layer" id="season-layer" aria-hidden="true"></div>
 <div id="app" style="display:none"></div>
 <div class="chat-sheet" id="chat" role="dialog" aria-label="Assistente da loja">
   <div class="chat-back" data-act="close-chat"></div>
@@ -408,6 +429,7 @@ img{max-width:100%}
     </form>
   </div>
 </div>
+<p class="version-foot">Seven Drinks Delivery · sistema v2.6.0 · atualizado em 25/12/2026 · prévia demonstrativa com dados fictícios</p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 function brl(c){return 'R$ '+(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
@@ -461,7 +483,7 @@ var PRODUCTS=[
  {id:4,name:'Refrigerante Cola 2L',cat:'bebidas',price:999,old:1199,art:'soda',color:'#8f1d22',ini:'C',stock:30,feat:1},
  {id:5,name:'Copão de Whisky com Energético 700ml',cat:'bebidas',price:2490,old:null,art:'cup',color:'#b9821f',ini:'7',stock:99,feat:1},
  {id:6,name:'Whisky 1L',cat:'bebidas',price:8990,old:10990,art:'spirit',color:'#8a4b12',ini:'W',stock:9,feat:0},
- {id:7,name:'Vodka 1L',cat:'bebidas',price:5490,old:null,art:'spirit',color:'#7fb3c8',ini:'V',stock:12,feat:0},
+ {id:7,name:'Vodka 1L',cat:'bebidas',price:5490,old:null,art:'spirit',color:'#7fb3c8',ini:'V',stock:3,feat:0},
  {id:8,name:'Gin 750ml',cat:'bebidas',price:6490,old:7490,art:'spirit',color:'#2e7d6b',ini:'G',stock:8,feat:0},
  {id:9,name:'Energético Lata 473ml',cat:'bebidas',price:1099,old:null,art:'energy',color:'#1c3f94',ini:'E',stock:40,feat:0},
  {id:10,name:'Vinho Tinto Suave 750ml',cat:'bebidas',price:3290,old:null,art:'wine',color:'#5e1224',ini:'VT',stock:16,feat:0},
@@ -469,13 +491,12 @@ var PRODUCTS=[
  {id:12,name:'Água Mineral 500ml',cat:'bebidas',price:299,old:null,art:'soda',color:'#3d8bc2',ini:'A',stock:60,feat:0},
  {id:13,name:'Amendoim Japonês 500g',cat:'petiscos',price:1490,old:1890,art:'snackbowl',color:'#c47b2a',ini:'A',stock:22,feat:1},
  {id:14,name:'Batata Chips Ondulada 120g',cat:'petiscos',price:1190,old:null,art:'pack',color:'#f2b705',ini:'B',stock:34,feat:1},
- {id:15,name:'Tábua de Frios para 2 Pessoas',cat:'petiscos',price:5990,old:6990,art:'board',color:'#6b4423',ini:'TF',stock:6,feat:1},
+ {id:15,name:'Tábua de Frios para 2 Pessoas',cat:'petiscos',price:5990,old:6990,art:'board',color:'#6b4423',ini:'TF',stock:2,feat:1},
  {id:16,name:'Chocolate ao Leite 90g',cat:'petiscos',price:799,old:999,art:'choco',color:'#5a3317',ini:'CH',stock:44,feat:0},
  {id:17,name:'Salgadinho de Queijo 140g',cat:'petiscos',price:990,old:null,art:'pack',color:'#e8590c',ini:'Q',stock:28,feat:0},
  {id:18,name:'Castanha de Caju Torrada 200g',cat:'petiscos',price:2790,old:null,art:'snackbowl',color:'#d9a441',ini:'CC',stock:11,feat:0},
- {id:19,name:'Essência para Narguilé Menta',cat:'tabacaria',price:1990,old:2490,art:'essence',color:'#1d9e75',ini:'M',stock:18,feat:1},
+ {id:19,name:'Essência para Narguilé Menta',cat:'tabacaria',price:1990,old:2490,art:'essence',color:'#1d9e75',ini:'M',stock:0,feat:1},
  {id:20,name:'Essência para Narguilé Frutas Vermelhas',cat:'tabacaria',price:1990,old:null,art:'essence',color:'#b02a4a',ini:'FV',stock:15,feat:0},
- {id:21,name:'Carvão para Narguilé 1kg',cat:'tabacaria',price:3490,old:null,art:'charcoal',color:'#2b2b2b',ini:'C',stock:13,feat:0},
  {id:22,name:'Seda King Size (livreto)',cat:'tabacaria',price:690,old:null,art:'papers',color:'#7c3aed',ini:'S',stock:50,feat:0},
  {id:23,name:'Isqueiro Recarregável',cat:'tabacaria',price:890,old:1190,art:'lighter',color:'#d61f2c',ini:'I',stock:37,feat:0}
 ];
@@ -488,25 +509,41 @@ var CATS=[
  {slug:'petiscos',label:'Petiscos',icon:'snack'},
  {slug:'tabacaria',label:'Tabacaria',icon:'cig'}
 ];
-var state={view:'home',cat:'todas',search:'',cart:{},favs:[2,13],fulfill:'entrega',infoTab:'entrega',coupon:'',couponOk:false,pay:'pix',step:1,orderNo:0,chatOpen:false};
+var ZONES=[
+ {name:'Centro',fee:700,eta:'30–45 min',min:2000},
+ {name:'Jardim Exemplo',fee:900,eta:'40–55 min',min:2500},
+ {name:'Vila Exemplo',fee:1100,eta:'50–65 min',min:3000},
+ {name:'Parque Exemplo',fee:1300,eta:'55–70 min',min:3500}
+];
+var FREE_SHIP=12000,POINTS=240,POINT_VALUE=5;
+var state={view:'home',cat:'todas',search:'',cart:{},favs:[2,13],fulfill:'entrega',infoTab:'entrega',coupon:'',couponOk:false,pay:'pix',step:1,orderNo:0,chatOpen:false,
+ zone:'Centro',schedule:'agora',schedWhen:'',obs:'',usePoints:false,detailId:0,detailThumb:0,confirmed:false,rated:0,notif:true,theme:'padrao',proof:false};
 function prod(id){return PRODUCTS.find(function(p){return p.id===id})}
 function combo(id){return COMBOS.find(function(c){return c.id===id})}
 function cartCount(){return Object.values(state.cart).reduce(function(s,n){return s+n},0)}
 function cartSubtotal(){return Object.entries(state.cart).reduce(function(s,e){var id=+e[0];var item=id>100?combo(id):prod(id);return s+(item?item.price*e[1]:0)},0)}
+function zone(){return ZONES.find(function(z){return z.name===state.zone})||ZONES[0]}
 function discount(){return state.couponOk?Math.round(cartSubtotal()*0.10):0}
-function fee(){return state.fulfill==='entrega'&&cartSubtotal()>0?700:0}
-function cartTotal(){return Math.max(0,cartSubtotal()-discount()+fee())}
+function promoDiscount(){var q=state.cart[1]||0;return Math.floor(q/6)*prod(1).price}
+function pointsDiscount(){return state.usePoints?Math.min(POINTS*POINT_VALUE,Math.max(0,cartSubtotal()-discount()-promoDiscount())):0}
+function fee(){if(state.fulfill!=='entrega'||cartSubtotal()<=0)return 0;if(cartSubtotal()>=FREE_SHIP)return 0;return zone().fee}
+function cartTotal(){return Math.max(0,cartSubtotal()-discount()-promoDiscount()-pointsDiscount()+fee())}
 function offPct(p){return p.old&&p.old>p.price?Math.round((1-p.price/p.old)*100):0}
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function matches(p,q){if(!q)return true;var h=norm(p.name+' '+p.cat);var aliases={breja:'cerveja',cerva:'cerveja',coca:'cola',refri:'refrigerante',uisque:'whisky',copao:'copao'};return q.split(' ').every(function(t){t=norm(t);return h.indexOf(t)>-1||(aliases[t]&&h.indexOf(aliases[t])>-1)})}
 
 function pcard(p){
   var q=state.cart[p.id]||0;var fav=state.favs.indexOf(p.id)>-1;var pct=offPct(p);
-  var action=q>0
+  var out=p.stock===0;
+  var action=out
+    ?'<button type="button" class="add-btn" disabled aria-label="'+esc(p.name)+' esgotado">Esgotado</button>'
+    :q>0
     ?'<div class="stepper"><button type="button" data-act="dec" data-id="'+p.id+'" aria-label="Diminuir '+esc(p.name)+'">'+ic('minus',18)+'</button><strong>'+q+'</strong><button type="button" data-act="inc" data-id="'+p.id+'" aria-label="Aumentar '+esc(p.name)+'">'+ic('plus',18)+'</button></div>'
     :'<button type="button" class="add-btn" data-act="inc" data-id="'+p.id+'" aria-label="Adicionar '+esc(p.name)+' ao carrinho">'+ic('cart',16)+' Adicionar</button>';
   return '<article class="pcard"><div class="art">'+art(p.art,p.color,p.ini)
+    +'<button type="button" class="art-btn" data-act="detail" data-id="'+p.id+'" aria-label="Ver detalhes e fotos de '+esc(p.name)+'"></button>'
     +(pct?'<span class="off">-'+pct+'%</span>':'')
+    +(out?'<span class="pill pill-closed stock-pill">Esgotado</span>':p.stock<=3?'<span class="pill pill-warn stock-pill">Últimas '+p.stock+' un.</span>':'')
     +'<button type="button" class="fav" data-act="fav" data-id="'+p.id+'" aria-pressed="'+fav+'" aria-label="Favoritar '+esc(p.name)+'">'+ic('heart',19)+'</button></div>'
     +'<h4>'+esc(p.name)+'</h4><div class="pricebox"><p class="old">'+(p.old?brl(p.old):'')+'</p><p class="price">'+brl(p.price)+'</p>'+action+'</div></article>';
 }
@@ -536,8 +573,10 @@ function infoCardHtml(){
   function segBtn(v,label,iconName){return '<button type="button" role="tab" aria-selected="'+(tab===v)+'" data-act="info" data-id="'+v+'">'+ic(iconName,15)+' '+label+'</button>'}
   var body='';
   if(tab==='entrega'){
-    body='<div class="info-grid"><div><small>Entrega em</small><strong>30–45 min</strong></div><div><small>Taxa de entrega</small><strong>'+brl(700)+'</strong></div></div>'
-      +'<p class="info-text">Você monta o pedido, a gente prepara e entrega no seu endereço. A taxa e o prazo acima já entram no total ao finalizar. Pedido mínimo de '+brl(2000)+'.</p>';
+    body='<div class="info-grid"><div><small>Entrega em</small><strong>'+zone().eta+'</strong></div><div><small>Taxa no seu bairro</small><strong>'+brl(zone().fee)+'</strong></div></div>'
+      +'<div style="display:grid;gap:.45rem;margin-top:.8rem">'+ZONES.map(function(z){
+        return '<button type="button" class="chip" style="width:100%;justify-content:space-between;text-transform:none;font-family:inherit;font-size:.92rem" data-act="zone" data-id="'+z.name+'" aria-pressed="'+(state.zone===z.name)+'"><span>'+ic('pin',15)+' '+z.name+'</span><span>'+brl(z.fee)+' · '+z.eta+' · mín. '+brl(z.min)+'</span></button>'}).join('')+'</div>'
+      +'<p class="info-text">Taxa, prazo e pedido mínimo mudam por bairro e já entram no total. Frete grátis em pedidos acima de '+brl(FREE_SHIP)+'. Também dá para <strong>agendar</strong> o pedido para outro dia e horário no fechamento.</p>';
   }else if(tab==='retirada'){
     body='<div class="info-grid"><div><small>Pronto em</small><strong>15 min</strong></div><div><small>Taxa</small><strong>Grátis</strong></div></div>'
       +'<div class="addr-box"><small>Endereço da loja (exemplo)</small><strong>Rua das Palmeiras, 123 — Centro</strong>'
@@ -573,6 +612,15 @@ function homeHtml(){
     +'<div class="hero-pills"><span>Aberto agora</span><span>Entrega 30–45 min · taxa '+brl(700)+'</span><span>Retirada na loja</span><span>Pix com QR Code</span></div>'
     +'<button type="button" class="btn btn-yellow btn-lg hero-cta" data-act="go-ofertas">Ver ofertas</button></section>';
   html+=infoCardHtml();
+  if(state.theme!=='padrao'){
+    html+='<section class="coupon-card"><h3>'+esc(state.theme)+' na Seven Drinks</h3>'
+      +'<p style="color:#5c5540;margin-top:.35rem;line-height:1.4">Tema de data especial animado ativo nesta prévia, igual ao que a loja liga no ADM. Dá para remover e voltar ao padrão quando quiser.</p>'
+      +'<div style="margin-top:.8rem"><button type="button" class="btn btn-ghost btn-sm" data-act="theme" data-id="padrao">Voltar ao padrão</button></div></section>';
+  }
+  html+='<section class="coupon-card" style="background:#fff8dd"><h3>Fidelidade: você tem '+POINTS+' pontos</h3>'
+    +'<p style="color:#5c5540;margin-top:.35rem;line-height:1.4">Valem <strong>'+brl(POINTS*POINT_VALUE)+'</strong> de desconto. 1 ponto a cada '+brl(100)+' pago, com código pessoal protegendo seu saldo. E na cerveja lata: <strong>leve 6, pague 5</strong>, desconto automático no carrinho.</p>'
+    +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem"><button type="button" class="btn btn-yellow btn-sm" data-act="go-mais">'+ic('gift',15)+' Meus pontos</button>'
+    +'<button type="button" class="btn btn-ghost btn-sm" data-act="cat" data-id="bebidas">Ver cervejas</button></div></section>';
   html+='<section class="photo-banner"><img src="'+window.__HERO+'" alt="Garrafas geladas no gelo"><div class="shade"></div><div class="in">'
     +'<h3>Cerveja gelada sempre!</h3><button type="button" class="btn btn-yellow btn-sm" style="margin-top:.8rem;width:fit-content" data-act="cat" data-id="bebidas">Ver bebidas '+ic('chevR',14)+'</button></div></section>';
   html+='<section class="coupon-card"><h3>Salve seu contato e ganhe um cupom</h3>'
@@ -630,7 +678,9 @@ function cartLinesHtml(editable){
 function totalsHtml(){
   return '<div class="totals"><p class="r"><span>Subtotal</span><span>'+brl(cartSubtotal())+'</span></p>'
     +(discount()?'<p class="r" style="color:#047857;font-weight:700"><span>Cupom BEMVINDO10</span><span>-'+brl(discount())+'</span></p>':'')
-    +'<p class="r"><span>'+(state.fulfill==='entrega'?'Taxa de entrega':'Retirada na loja')+'</span><span>'+(fee()?brl(fee()):'Grátis')+'</span></p>'
+    +(promoDiscount()?'<p class="r" style="color:#047857;font-weight:700"><span>Leve 6, pague 5 (cerveja lata)</span><span>-'+brl(promoDiscount())+'</span></p>':'')
+    +(pointsDiscount()?'<p class="r" style="color:#047857;font-weight:700"><span>Fidelidade ('+POINTS+' pontos)</span><span>-'+brl(pointsDiscount())+'</span></p>':'')
+    +'<p class="r"><span>'+(state.fulfill==='entrega'?'Taxa de entrega · '+state.zone:'Retirada na loja')+'</span><span>'+(fee()?brl(fee()):'Grátis')+'</span></p>'
     +'<p class="r grand"><span>Total</span><span>'+brl(cartTotal())+'</span></p></div>';
 }
 function cartHtml(){
@@ -648,6 +698,21 @@ function cartHtml(){
         +'<button type="button" class="btn btn-yellow" style="padding:.75rem 1.2rem" data-act="apply-coupon">Aplicar</button></div>'
         +'<p style="color:var(--dim);font-size:.88rem;margin-top:.5rem">Na prévia, o cupom BEMVINDO10 funciona de verdade.</p>')
     +'</section>';
+  if(state.fulfill==='entrega'){
+    var falta=FREE_SHIP-cartSubtotal();
+    html+='<section class="card"><h3 class="fd" style="font-size:1.3rem;font-weight:700;text-transform:uppercase">Frete grátis</h3>'
+      +(falta>0?'<p class="info-text">Faltam <strong>'+brl(falta)+'</strong> para a entrega sair grátis.</p><div class="progress"><i style="width:'+Math.min(100,Math.round(cartSubtotal()/FREE_SHIP*100))+'%"></i></div>'
+        :'<p class="info-text" style="color:#047857;font-weight:700">Entrega grátis neste pedido.</p>')
+      +(cartSubtotal()<zone().min?'<p class="info-text" style="color:var(--danger);font-weight:700">Pedido mínimo no '+state.zone+': '+brl(zone().min)+'.</p>':'')
+      +'</section>';
+  }
+  var cross=PRODUCTS.filter(function(p){return [11,13,16].indexOf(p.id)>-1&&!state.cart[p.id]&&p.stock>0});
+  if(cross.length){
+    html+='<section class="card"><h3 class="fd" style="font-size:1.3rem;font-weight:700;text-transform:uppercase">Vai bem com seu pedido</h3>'
+      +cross.map(function(p){return '<div class="line-item"><span class="thumb">'+art(p.art,p.color,p.ini)+'</span><div style="flex:1;min-width:0"><strong style="display:block">'+esc(p.name)+'</strong><small style="color:var(--dim)">'+brl(p.price)+'</small></div>'
+        +'<button type="button" class="btn btn-yellow btn-sm" data-act="inc" data-id="'+p.id+'" aria-label="Adicionar '+esc(p.name)+'">'+ic('plus',15)+' Adicionar</button></div>'}).join('')
+      +'</section>';
+  }
   html+='<button type="button" class="btn btn-yellow" style="width:100%;margin-top:1.1rem;padding:1.05rem;font-size:1.05rem" data-act="go-checkout">Finalizar pedido · '+brl(cartTotal())+'</button>';
   html+='<button type="button" class="btn btn-ghost" style="width:100%;margin-top:.6rem;padding:.9rem" data-act="go-home">Continuar comprando</button>';
   return html+'</main>';
@@ -665,10 +730,25 @@ function checkoutHtml(){
       +'<button type="button" role="tab" aria-selected="'+(state.fulfill==='entrega')+'" data-act="fulfill" data-id="entrega">'+ic('truck',15)+' Entrega</button>'
       +'<button type="button" role="tab" aria-selected="'+(state.fulfill==='retirada')+'" data-act="fulfill" data-id="retirada">'+ic('bag',15)+' Retirada</button></div>'
       +(state.fulfill==='entrega'
-        ?'<div class="field-row"><label class="field"><span>Rua</span><input aria-label="Rua" value="Rua Exemplo"></label><label class="field"><span>Número</span><input aria-label="Número" value="456"></label></div>'
-          +'<div class="field-row"><label class="field"><span>Bairro</span><input aria-label="Bairro" value="Centro"></label><label class="field"><span>Cidade</span><input aria-label="Cidade" value="Sua Cidade"></label></div>'
-          +'<label class="field"><span>Complemento (opcional)</span><input aria-label="Complemento" placeholder="Casa, apto, referência"></label>'
+        ?'<label class="field"><span>Seu bairro (região atendida)</span><select id="ck-zone" aria-label="Bairro atendido">'
+          +ZONES.map(function(z){return '<option value="'+z.name+'"'+(state.zone===z.name?' selected':'')+'>'+z.name+' · taxa '+brl(z.fee)+' · '+z.eta+' · mínimo '+brl(z.min)+'</option>'}).join('')
+          +'</select></label>'
+          +'<div class="field-row"><label class="field"><span>Rua</span><input aria-label="Rua" value="Rua Exemplo"></label><label class="field"><span>Número</span><input aria-label="Número" value="456"></label></div>'
+          +'<div class="field-row"><label class="field"><span>Bairro</span><input aria-label="Bairro" value="'+state.zone+'"></label><label class="field"><span>Cidade</span><input aria-label="Cidade" value="Sua Cidade"></label></div>'
+          +'<label class="field"><span>Complemento e referência (opcional)</span><input aria-label="Complemento" placeholder="Casa, apto, ponto de referência"></label>'
+          +'<div class="actions"><button type="button" class="btn btn-ghost btn-sm" data-act="share-loc">'+ic('pin',15)+' Compartilhar minha localização (opcional)</button></div>'
         :'<div class="addr-box"><small>Retirar em</small><strong>Rua das Palmeiras, 123 — Centro</strong><p style="color:var(--dim);margin-top:.3rem">Pronto em 15 min, sem taxa.</p></div>')
+      +'<label class="field"><span>Observação do pedido (opcional)</span><input id="ck-obs" aria-label="Observação do pedido" placeholder="Ex.: cerveja bem gelada, troco, entregar na portaria" value="'+esc(state.obs)+'"></label>'
+      +'</section>'
+      +'<section class="card"><h3 class="fd" style="font-size:1.4rem;font-weight:700;text-transform:uppercase">Agora ou agendar</h3>'
+      +'<div class="seg" role="tablist" style="grid-template-columns:1fr 1fr;margin-top:.7rem">'
+      +'<button type="button" role="tab" aria-selected="'+(state.schedule==='agora')+'" data-act="schedule" data-id="agora">'+ic('clock',15)+' Pedir agora</button>'
+      +'<button type="button" role="tab" aria-selected="'+(state.schedule==='agendar')+'" data-act="schedule" data-id="agendar">'+ic('calendar',15)+' Agendar</button></div>'
+      +(state.schedule==='agendar'
+        ?'<label class="field"><span>Dia e horário</span><input id="ck-when" type="datetime-local" aria-label="Dia e horário do agendamento" value="'+esc(state.schedWhen)+'"></label>'
+          +'<p class="info-text">A loja confirma o agendamento e avisa na hora de preparar. Cancelamento pelo cliente até 1h antes.</p>'
+        :'<p class="info-text">'+(state.fulfill==='entrega'?'Entrega em '+zone().eta+' no '+state.zone+'.':'Retirada pronta em 15 min.')+'</p>')
+      +'<label class="check-item" style="margin-top:.9rem"><input type="checkbox" aria-label="Aceito receber ofertas" checked><span><strong>Quero receber ofertas e cupons</strong><small>Só com seu consentimento, sem spam. Dá para sair quando quiser.</small></span></label>'
       +'</section>'
       +'<button type="button" class="btn btn-yellow" style="width:100%;margin-top:1.1rem;padding:1.05rem;font-size:1.05rem" data-act="ck-next">Continuar para pagamento</button>';
   }else if(step===2){
@@ -678,11 +758,43 @@ function checkoutHtml(){
       +payOpt('cartao','Cartão na entrega/retirada','Débito ou crédito na maquininha','card')
       +payOpt('dinheiro','Dinheiro','Informe se precisa de troco','cash')
       +(state.pay==='dinheiro'?'<label class="field"><span>Troco para quanto? (opcional)</span><input aria-label="Troco para" placeholder="Ex.: 100"></label>':'')
+      +'</section>'
+      +'<section class="card"><h3 class="fd" style="font-size:1.4rem;font-weight:700;text-transform:uppercase">Fidelidade</h3>'
+      +'<p class="info-text">Você tem <strong>'+POINTS+' pontos</strong> = '+brl(POINTS*POINT_VALUE)+' de desconto. Informe seu código pessoal para usar.</p>'
+      +'<label class="field"><span>Código pessoal de fidelidade</span><input aria-label="Código pessoal de fidelidade" placeholder="Seu código pessoal" value="EXEMPLO-240"></label>'
+      +'<div class="actions"><button type="button" class="btn '+(state.usePoints?'btn-ghost':'btn-yellow')+' btn-sm" data-act="use-points" aria-pressed="'+state.usePoints+'">'+(state.usePoints?'Não usar pontos neste pedido':'Usar '+POINTS+' pontos (-'+brl(POINTS*POINT_VALUE)+')')+'</button></div>'
       +'</section><section class="card">'+cartLinesHtml(false)+totalsHtml()+'</section>'
       +'<button type="button" class="btn btn-yellow" style="width:100%;margin-top:1.1rem;padding:1.05rem;font-size:1.05rem" data-act="place-order">Confirmar pedido · '+brl(cartTotal())+'</button>'
       +'<button type="button" class="btn btn-ghost" style="width:100%;margin-top:.6rem;padding:.9rem" data-act="ck-back">Voltar</button>';
   }
   return html+'</main>';
+}
+function waOrderMessage(){
+  var lines=Object.keys(state.cart).map(Number).filter(function(id){return state.cart[id]>0}).map(function(id){
+    var item=id>100?combo(id):prod(id);return '• '+state.cart[id]+'x '+item.name+' — '+brl(item.price*state.cart[id])});
+  var pay=state.pay==='pix'?'Pix (pago no site, aguardando confirmação)':state.pay==='cartao'?'Cartão na entrega/retirada':'Dinheiro';
+  return '🧾 *Novo pedido SD-000'+state.orderNo+' — Seven Drinks Delivery*\n'
+    +'👤 Cliente Exemplo · (11) 90000-0000\n'
+    +(state.fulfill==='entrega'?'🛵 Entrega: Rua Exemplo, 456 — '+state.zone+', Sua Cidade\n':'🏪 Retirada na loja\n')
+    +(state.schedule==='agendar'?'🗓️ Agendado: '+(state.schedWhen?state.schedWhen.replace('T',' às '):'horário escolhido pelo cliente')+' (loja confirma)\n':'')
+    +'\n'+lines.join('\n')+'\n'
+    +(discount()?'🎟️ Cupom BEMVINDO10: -'+brl(discount())+'\n':'')
+    +(promoDiscount()?'🍺 Leve 6, pague 5: -'+brl(promoDiscount())+'\n':'')
+    +(pointsDiscount()?'⭐ Fidelidade: -'+brl(pointsDiscount())+'\n':'')
+    +(state.fulfill==='entrega'?'🚚 Taxa de entrega: '+(fee()?brl(fee()):'grátis')+'\n':'')
+    +'💰 *Total: '+brl(cartTotal())+'*\n'
+    +'💳 Pagamento: '+pay+'\n'
+    +(state.obs?'📝 Observação: '+state.obs+'\n':'')
+    +'🙏 Obrigado pela preferência!';
+}
+function receiptText(){
+  var lines=Object.keys(state.cart).map(Number).filter(function(id){return state.cart[id]>0}).map(function(id){
+    var item=id>100?combo(id):prod(id);return state.cart[id]+'x '+item.name+'  '+brl(item.price*state.cart[id])});
+  return 'SEVEN DRINKS DELIVERY\nAdega e Tabacaria\nPedido SD-000'+state.orderNo+' · Cliente Exemplo\n------------------------------\n'
+    +lines.join('\n')+'\n------------------------------\n'
+    +(state.fulfill==='entrega'?'Entrega ('+state.zone+'): '+(fee()?brl(fee()):'grátis')+'\n':'Retirada na loja\n')
+    +'TOTAL: '+brl(cartTotal())+'\nPagamento: '+(state.pay==='pix'?'Pix aprovado':state.pay==='cartao'?'Cartão':'Dinheiro')
+    +'\nRecibo do pedido (não é nota fiscal).\nVenda proibida para menores de 18 anos.';
 }
 function successHtml(){
   var payLabel=state.pay==='pix'?'Pix':state.pay==='cartao'?'Cartão':'Dinheiro';
@@ -692,22 +804,42 @@ function successHtml(){
     +'<p style="color:var(--dim);max-width:24rem;margin:.5rem auto 0;line-height:1.45">Boa noite, Cliente Exemplo! Obrigado pela preferência. Já estamos cuidando do seu pedido com carinho.</p></div>';
   if(state.pay==='pix'){
     html+='<section class="card" style="text-align:center;margin-top:1.3rem"><h3 class="fd" style="font-size:1.4rem;font-weight:700;text-transform:uppercase;justify-content:center">Pague com Pix</h3>'
-      +'<p style="color:var(--dim);margin:.4rem 0 1rem">Escaneie o QR Code ou copie o código. Você tem <strong style="color:var(--text)">5:00</strong> para pagar.</p>'
+      +'<p style="color:var(--dim);margin:.4rem 0 1rem">Escaneie o QR Code ou copie o código. Você tem <strong style="color:var(--text)" id="pix-timer">5:00</strong> para pagar; depois o código expira e a loja gera outro.</p>'
       +'<div class="qr-box">'+qrSvg(42)+'</div>'
       +'<p style="font-size:1.5rem;font-weight:800;margin-top:.9rem">'+brl(cartTotal())+'</p>'
       +'<p style="color:var(--dim)">Seven Drinks D. · ***.000.000-** · Banco Exemplo</p>'
       +'<div class="mono" style="margin-top:.9rem;text-align:left">00020126580014br.gov.bcb.pix0136chave-exemplo-da-previa-sem-valor-real5204000053039865802BR5913SEVEN DRINKS6009SAO PAULO62070503***6304EXEMPLO</div>'
       +'<button type="button" class="btn btn-yellow" style="width:100%;margin-top:.9rem;padding:.95rem" data-act="copy-pix">'+ic('copy',16)+' Copiar código Pix</button>'
-      +'<button type="button" class="btn btn-ghost" style="width:100%;margin-top:.55rem;padding:.9rem" data-act="paid">Já paguei, enviar comprovante</button></section>';
+      +'<label class="field" style="text-align:left"><span>Comprovante (opcional)</span><input type="file" accept="image/*,.pdf" aria-label="Enviar comprovante do Pix"></label>'
+      +'<button type="button" class="btn btn-ghost" style="width:100%;margin-top:.55rem;padding:.9rem" data-act="paid">'+(state.proof?'Comprovante anexado — loja conferindo':'Já paguei, enviar comprovante')+'</button>'
+      +'<p style="color:var(--dim);font-size:.88rem;margin-top:.6rem">O comprovante inteligente confere valor e recebedor, mas quem aprova é a loja.</p></section>';
   }
   html+='<section class="card"><h3 class="fd" style="font-size:1.35rem;font-weight:700;text-transform:uppercase">Andamento do pedido</h3><div class="timeline">'
     +'<div class="ev done"><span class="dot">'+ic('check',13)+'</span><div><strong>Pedido registrado</strong><p style="color:var(--dim);font-size:.88rem">Agora mesmo · '+payLabel+' · '+brl(cartTotal())+'</p></div></div>'
-    +'<div class="ev now"><span class="dot">'+ic('clock',13)+'</span><div><strong>'+(state.pay==='pix'?'Aguardando confirmação do Pix':'Aguardando confirmação da loja')+'</strong><p style="color:var(--dim);font-size:.88rem">A loja confirma e a notinha é liberada.</p></div></div>'
+    +(state.confirmed
+      ?'<div class="ev done"><span class="dot">'+ic('check',13)+'</span><div><strong>Confirmado e pago</strong><p style="color:var(--dim);font-size:.88rem">Notinha liberada abaixo. Você ganhou '+Math.floor(cartTotal()/100)+' pontos de fidelidade.</p></div></div>'
+      :'<div class="ev now"><span class="dot">'+ic('clock',13)+'</span><div><strong>'+(state.pay==='pix'?'Aguardando confirmação do Pix':'Aguardando confirmação da loja')+'</strong><p style="color:var(--dim);font-size:.88rem">A notinha só é liberada depois que a loja confirmar o pedido e estiver tudo pago.</p></div></div>')
     +'<div class="ev"><span class="dot">'+ic('box',13)+'</span><div><strong>Preparando</strong></div></div>'
     +'<div class="ev"><span class="dot">'+ic(state.fulfill==='entrega'?'truck':'bag',13)+'</span><div><strong>'+(state.fulfill==='entrega'?'Saiu para entrega':'Pronto para retirada')+'</strong></div></div>'
     +'<div class="ev"><span class="dot">'+ic('star',13)+'</span><div><strong>Concluído</strong><p style="color:var(--dim);font-size:.88rem">Avalie e ganhe pontos de fidelidade.</p></div></div>'
     +'</div></section>';
-  html+='<button type="button" class="btn btn-wa" style="width:100%;margin-top:1rem;padding:1rem" data-act="wa-order">'+ic('chat',17)+' Enviar pedido no WhatsApp da loja</button>'
+  html+='<section class="card"><h3 class="fd" style="font-size:1.35rem;font-weight:700;text-transform:uppercase">Pedido no WhatsApp da loja</h3>'
+    +'<p class="info-text">Mesmo pagando Pix aqui no site, o pedido completo vai para o WhatsApp da loja, com tudo preenchido:</p>'
+    +'<div class="wa-msg" style="margin-top:.8rem">'+esc(waOrderMessage())+'</div>'
+    +'<button type="button" class="btn btn-wa" style="width:100%;margin-top:.9rem;padding:1rem" data-act="wa-order">'+ic('chat',17)+' Enviar pedido no WhatsApp da loja</button></section>';
+  html+='<section class="card"><h3 class="fd" style="font-size:1.35rem;font-weight:700;text-transform:uppercase">Notinha do pedido</h3>'
+    +(state.confirmed
+      ?'<div class="receipt" style="margin-top:.8rem">'+esc(receiptText())+'</div>'
+        +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem"><button type="button" class="btn btn-yellow btn-sm" data-act="receipt-pdf">'+ic('download',15)+' Baixar PDF</button>'
+        +'<button type="button" class="btn btn-ghost btn-sm" data-act="receipt-print">Imprimir</button></div>'
+        +'<p class="info-text">Recibo do pedido, sem logo e sem valor fiscal.</p>'
+        +'<h3 class="fd" style="font-size:1.2rem;font-weight:700;text-transform:uppercase;margin-top:1.1rem">Avalie seu pedido</h3>'
+        +'<div class="rate-row" role="radiogroup" aria-label="Avaliação do pedido">'
+        +[1,2,3,4,5].map(function(n){return '<button type="button" class="'+(n<=state.rated?'on':'')+'" data-act="rate" data-id="'+n+'" aria-label="'+n+' estrela(s)">'+ic('star',26)+'</button>'}).join('')
+        +'</div>'+(state.rated?'<p style="text-align:center;color:#047857;font-weight:700;margin-top:.4rem">Obrigado pela avaliação!</p>':'')
+      :'<p class="info-text">'+ic('lock',15)+' Bloqueada por enquanto: libera só após a loja confirmar/aprovar o pedido e o pagamento estar aprovado.</p>'
+        +'<button type="button" class="btn btn-ghost btn-sm" style="margin-top:.7rem" data-act="confirm-sim">Simular confirmação da loja (demonstração)</button>')
+    +'</section>';
     +'<button type="button" class="btn btn-ghost" style="width:100%;margin-top:.6rem;padding:.9rem" data-act="go-pedidos">Ver meus pedidos</button>'
     +'<button type="button" class="btn btn-ghost" style="width:100%;margin-top:.6rem;padding:.9rem" data-act="go-home">Voltar para a loja</button>';
   return html+'</main>';
@@ -725,8 +857,13 @@ function pedidosHtml(){
     +orders.map(function(o){return '<section class="card"><div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap"><strong style="font-size:1.05rem">'+o.n+'</strong>'
       +'<span class="pill '+o.cls+'">'+o.status+'</span><span style="margin-left:auto;font-weight:800">'+brl(o.total)+'</span></div>'
       +'<p style="color:var(--dim);margin-top:.35rem">'+o.when+' · '+esc(o.items)+'</p>'
+      +'<p style="color:var(--dim);font-size:.88rem;margin-top:.35rem">Código de acesso ao pedido: <strong style="color:var(--text)">'+o.n.replace('SD-','')+'-EXEMPLO</strong> · avisos a cada etapa com horário</p>'
       +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem"><button type="button" class="btn btn-yellow btn-sm" data-act="reorder">Pedir de novo</button>'
-      +'<button type="button" class="btn btn-ghost btn-sm" data-act="track">Ver andamento</button></div></section>'}).join('')
+      +'<button type="button" class="btn btn-ghost btn-sm" data-act="track">Ver andamento</button>'
+      +(o.status==='Concluído'
+        ?'<button type="button" class="btn btn-ghost btn-sm" data-act="receipt-pdf">Notinha (PDF)</button><button type="button" class="btn btn-ghost btn-sm" data-act="rate-order">Avaliar</button>'
+        :'<button type="button" class="btn btn-ghost btn-sm" data-act="receipt-locked">'+ic('lock',14)+' Notinha após confirmar e pagar</button>')
+      +'</div></section>'}).join('')
     +'</main>';
 }
 function cuponsHtml(){
@@ -748,14 +885,26 @@ function maisHtml(){
   return '<main class="wrap view">'+viewHead('Mais')
     +'<section class="card" style="background:#fff8dd;border-color:#f3d97b"><h3 class="fd" style="font-size:1.35rem;font-weight:700;text-transform:uppercase">Fidelidade Seven Drinks</h3>'
     +'<p style="margin-top:.5rem"><strong style="font-size:1.8rem">240 pontos</strong> <span style="color:#047857;font-weight:700">= '+brl(1200)+' de desconto</span></p>'
-    +'<p style="color:#5c5540;margin-top:.3rem">1 ponto a cada '+brl(100)+' pago. Seu código pessoal protege o saldo.</p></section>'
+    +'<p style="color:#5c5540;margin-top:.3rem">1 ponto a cada '+brl(100)+' pago. Seu código pessoal protege o saldo: <strong>EXEMPLO-240</strong>.</p>'
+    +'<div style="margin-top:.8rem;display:grid;gap:.35rem;font-size:.92rem">'
+    +'<p style="display:flex;justify-content:space-between"><span>SD-0005 · compra paga</span><strong style="color:#047857">+38 pontos</strong></p>'
+    +'<p style="display:flex;justify-content:space-between"><span>SD-0003 · compra paga</span><strong style="color:#047857">+119 pontos</strong></p>'
+    +'<p style="display:flex;justify-content:space-between"><span>Troca por desconto</span><strong style="color:var(--danger)">-200 pontos</strong></p></div>'
+    +'<p style="color:#5c5540;margin-top:.7rem">Resgate a partir de 200 pontos ou troque 600 pontos por 1 Long Neck.</p></section>'
+    +'<section class="card"><h3 class="fd" style="font-size:1.3rem;font-weight:700;text-transform:uppercase">Tema de data especial</h3>'
+    +'<p class="info-text">Enfeite animado no fundo da loja, igual ao que o ADM liga nas datas especiais. Toque para ver nesta prévia:</p>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem">'
+    +['padrao','Natal','Ano Novo','Carnaval','Páscoa','Dia das Mães','Dia dos Pais','Festa Junina','Halloween','Black Friday'].map(function(t){
+      return '<button type="button" class="chip" data-act="theme" data-id="'+t+'" aria-pressed="'+(state.theme===t)+'">'+(t==='padrao'?'Padrão':t)+'</button>'}).join('')
+    +'</div></section>'
     +'<div class="menu-list">'
     +item('go-pedidos','history','Meus pedidos','Histórico, andamento e pedir de novo')
     +item('go-cupons','ticket','Meus cupons','Cupons disponíveis e validade')
     +item('go-favoritos','heart','Favoritos','Produtos que você marcou com coração')
     +item('open-chat','bot','Assistente da loja','Pergunte preço, entrega e disponibilidade')
     +item('hours','clock','Horários','Hoje, das 09h às 00h · Aberto agora')
-    +item('install','download','Instalar como aplicativo','Ícone na tela inicial, tela cheia')
+    +item('notif','bell','Notificações do pedido','Aviso a cada etapa, com horário: '+(state.notif?'ligadas':'desligadas'))
+    +item('install','download','Instalar aplicativo','Ícone na tela inicial, tela cheia, sem loja de apps')
     +'</div>'
     +'<p style="color:var(--dim);font-size:.85rem;margin-top:1.4rem;text-align:center">Venda proibida para menores de 18 anos. Beba com moderação.</p></main>';
 }
@@ -778,6 +927,32 @@ function favoritosHtml(){
     +(favs.length?'<div class="grid-products">'+favs.map(pcard).join('')+'</div>'
       :'<div class="empty"><p>Nenhum favorito ainda. Toque no coração de um produto.</p></div>')+'</main>';
 }
+function produtoHtml(){
+  var p=prod(state.detailId)||PRODUCTS[0];var q=state.cart[p.id]||0;var pct=offPct(p);
+  var cat=(CATS.find(function(c){return c.slug===p.cat})||{}).label||p.cat;
+  var thumbs=[0,1,2].map(function(i){
+    return '<button type="button" data-act="thumb" data-id="'+i+'" aria-pressed="'+(state.detailThumb===i)+'" aria-label="Foto '+(i+1)+' de '+esc(p.name)+'">'+art(p.art,p.color,p.ini)+'</button>'}).join('');
+  var cross=PRODUCTS.filter(function(x){return x.id!==p.id&&x.cat!==p.cat&&x.stock>0}).slice(0,3);
+  return '<main class="wrap view">'+viewHead(cat,'go-home')
+    +'<div class="detail-art">'+art(p.art,p.color,p.ini)
+    +(pct?'<span class="off" style="position:absolute;left:.7rem;top:.7rem;background:var(--danger);color:#fff;border-radius:99px;padding:.2rem .6rem;font-weight:700">-'+pct+'%</span>':'')
+    +'</div><div class="thumb-row">'+thumbs+'</div>'
+    +'<p style="color:var(--dim);font-size:.88rem;margin-top:.45rem">Galeria com foto inteira do produto, sem corte. Toque nas miniaturas.</p>'
+    +'<h2 class="fd" style="font-size:2rem;font-weight:700;text-transform:uppercase;line-height:1.02;margin-top:1rem">'+esc(p.name)+'</h2>'
+    +'<p style="margin-top:.5rem">'+(p.stock===0?'<span class="pill pill-closed">Esgotado</span>':p.stock<=3?'<span class="pill pill-warn">Acabando · últimas '+p.stock+' un.</span>':'<span class="pill pill-open"><span class="pill-dot"></span>Em estoque</span>')
+    +' <span class="pill pill-gray">'+cat+'</span></p>'
+    +'<p style="margin-top:.8rem">'+(p.old?'<span style="color:var(--dim);text-decoration:line-through">'+brl(p.old)+'</span> ':'')
+    +'<strong style="font-size:1.9rem">'+brl(p.price)+'</strong></p>'
+    +(p.id===1?'<p style="color:#047857;font-weight:700;margin-top:.3rem">Leve 6, pague 5: a sexta lata sai grátis no carrinho.</p>':'')
+    +(p.stock===0
+      ?'<button type="button" class="btn btn-ghost" style="width:100%;margin-top:1rem;padding:1rem" data-act="notify-stock">Avise-me quando voltar</button>'
+      :q>0?'<div class="stepper" style="margin-top:1rem;height:3.2rem"><button type="button" data-act="dec" data-id="'+p.id+'" aria-label="Diminuir">'+ic('minus',20)+'</button><strong>'+q+' no carrinho</strong><button type="button" data-act="inc" data-id="'+p.id+'" aria-label="Aumentar">'+ic('plus',20)+'</button></div>'
+        :'<button type="button" class="btn btn-yellow" style="width:100%;margin-top:1rem;padding:1.05rem;font-size:1.05rem" data-act="inc" data-id="'+p.id+'">'+ic('cart',18)+' Adicionar ao carrinho</button>')
+    +'<section class="card" style="margin-top:1.1rem"><h3 class="fd" style="font-size:1.3rem;font-weight:700;text-transform:uppercase">Vai bem com</h3>'
+    +cross.map(function(x){return '<div class="line-item"><span class="thumb">'+art(x.art,x.color,x.ini)+'</span><div style="flex:1;min-width:0"><strong style="display:block">'+esc(x.name)+'</strong><small style="color:var(--dim)">'+brl(x.price)+'</small></div>'
+      +'<button type="button" class="btn btn-yellow btn-sm" data-act="inc" data-id="'+x.id+'" aria-label="Adicionar '+esc(x.name)+'">'+ic('plus',15)+' Adicionar</button></div>'}).join('')
+    +'</section></main>';
+}
 function bottomNavHtml(){
   var items=[['home','Início','home'],['categorias','Categorias','grid'],['carrinho','Carrinho','cart'],['ofertas','Ofertas','tag'],['pedidos','Pedidos','history'],['mais','Mais','dots']];
   return '<nav class="bottom-nav" aria-label="Navegação da loja"><div class="in">'
@@ -798,6 +973,7 @@ function render(){
   else if(state.view==='pedidos')html=pedidosHtml();
   else if(state.view==='cupons')html=cuponsHtml();
   else if(state.view==='favoritos')html=favoritosHtml();
+  else if(state.view==='produto')html=produtoHtml();
   else html=maisHtml();
   var showBar=cartCount()>0&&['home','categorias','ofertas','favoritos'].indexOf(state.view)>-1;
   html+=(showBar?'<div class="cart-bar"><button type="button" data-act="go-carrinho"><span>'+ic('cart',18)+' Ver carrinho ('+cartCount()+')</span><span class="tot">'+brl(cartSubtotal())+'</span></button></div>':'');
@@ -812,6 +988,32 @@ function go(view){state.view=view;render();window.scrollTo({top:0,behavior:'smoo
 document.addEventListener('input',function(e){
   if(e.target.id==='search'){state.search=e.target.value;if(state.view!=='home')state.view='home';render()}
 });
+document.addEventListener('change',function(e){
+  if(e.target.id==='ck-zone'){state.zone=e.target.value;render();toast('Bairro: '+state.zone+' · taxa '+brl(zone().fee)+' · '+zone().eta+' · mínimo '+brl(zone().min))}
+});
+var pixTimerId=null;
+function startPixTimer(){
+  clearInterval(pixTimerId);var left=300;
+  pixTimerId=setInterval(function(){
+    var el=document.getElementById('pix-timer');
+    if(!el){clearInterval(pixTimerId);return}
+    left=Math.max(0,left-1);
+    el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+    if(left===0){clearInterval(pixTimerId);el.textContent='expirado'}
+  },1000);
+}
+var THEME_COLORS={'Natal':['#d61f2c','#1d7a3a','#f5b800'],'Ano Novo':['#f5b800','#ffffff','#c0c6cc'],'Carnaval':['#7c3aed','#d61f2c','#1d9e75','#f5b800'],'Páscoa':['#f2a7c3','#a7d8f2','#f5e29a'],'Dia das Mães':['#e56b9a','#f2a7c3','#ffffff'],'Dia dos Pais':['#2f6fb2','#141310','#f5b800'],'Festa Junina':['#e8590c','#f5b800','#d61f2c','#1d9e75'],'Halloween':['#e8590c','#7c3aed','#141310'],'Black Friday':['#141310','#f5b800','#d61f2c']};
+function applyTheme(){
+  var layer=document.getElementById('season-layer');if(!layer)return;
+  var colors=THEME_COLORS[state.theme];
+  if(!colors){layer.innerHTML='';return}
+  var out='';
+  for(var i=0;i<26;i++){
+    var size=5+(i%4)*2,left=(i*37)%100,dur=7+(i%6)*1.7,delay=-(i%9);
+    out+='<i style="left:'+left+'%;width:'+size+'px;height:'+(size+3)+'px;background:'+colors[i%colors.length]+';animation-duration:'+dur+'s;animation-delay:'+delay+'s"></i>';
+  }
+  layer.innerHTML=out;
+}
 document.addEventListener('click',function(e){
   var btn=e.target.closest('[data-act]');if(!btn)return;
   var act=btn.getAttribute('data-act');var id=btn.getAttribute('data-id');
@@ -832,16 +1034,34 @@ document.addEventListener('click',function(e){
   else if(act==='go-favoritos'){go('favoritos')}
   else if(act==='go-mais'){go('mais')}
   else if(act==='go-checkout'){state.step=1;go('checkout')}
-  else if(act==='ck-next'){state.step=2;render();window.scrollTo({top:0})}
+  else if(act==='detail'){state.detailId=+id;state.detailThumb=0;go('produto')}
+  else if(act==='thumb'){state.detailThumb=+id;render()}
+  else if(act==='zone'){state.zone=id;render();toast('Bairro: '+id+' · taxa '+brl(zone().fee)+' · '+zone().eta)}
+  else if(act==='schedule'){state.schedule=id;render()}
+  else if(act==='share-loc'){toast('Localização compartilhada (opcional, demonstração)')}
+  else if(act==='use-points'){state.usePoints=!state.usePoints;render();toast(state.usePoints?'Pontos aplicados no total':'Pontos removidos deste pedido')}
+  else if(act==='confirm-sim'){state.confirmed=true;render();toast('Loja confirmou e pagamento aprovado: notinha liberada')}
+  else if(act==='rate'){state.rated=+id;render()}
+  else if(act==='rate-order'){toast('Avaliação com estrelas no pedido concluído (demonstração)')}
+  else if(act==='receipt-pdf'){toast('Notinha em PDF gerada no aparelho (demonstração)')}
+  else if(act==='receipt-print'){toast('Notinha pronta para imprimir (demonstração)')}
+  else if(act==='receipt-locked'){toast('Notinha libera só após a loja confirmar e o pagamento aprovar')}
+  else if(act==='notify-stock'){toast('Você será avisado quando voltar ao estoque')}
+  else if(act==='notif'){state.notif=!state.notif;render();toast(state.notif?'Notificações do pedido ligadas':'Notificações do pedido desligadas')}
+  else if(act==='theme'){state.theme=id;applyTheme();render();toast(id==='padrao'?'Voltou ao visual padrão aprovado':'Tema de '+id+' aplicado nesta prévia')}
+  else if(act==='ck-next'){var ob=document.getElementById('ck-obs');if(ob)state.obs=ob.value.trim();
+    var wh=document.getElementById('ck-when');if(wh)state.schedWhen=wh.value;
+    if(state.schedule==='agendar'&&!state.schedWhen){toast('Escolha o dia e horário do agendamento');return}
+    state.step=2;render();window.scrollTo({top:0})}
   else if(act==='ck-back'){state.step=1;render()}
   else if(act==='pay'){state.pay=id;render()}
-  else if(act==='place-order'){state.orderNo=8;go('sucesso');toast('Pedido de exemplo registrado')}
+  else if(act==='place-order'){state.orderNo=8;state.confirmed=false;state.rated=0;state.proof=false;go('sucesso');startPixTimer();toast(state.schedule==='agendar'?'Agendamento de exemplo registrado':'Pedido de exemplo registrado')}
   else if(act==='use-coupon'){state.couponOk=true;go('carrinho');toast('Cupom BEMVINDO10 aplicado')}
   else if(act==='apply-coupon'){var inp=document.getElementById('coupon');var code=inp?inp.value.trim().toUpperCase():'';
     if(code==='BEMVINDO10'){state.couponOk=true;render();toast('Cupom aplicado: 10% OFF')}else toast('Cupom não reconhecido. Na prévia, use BEMVINDO10.')}
   else if(act==='copy-addr'||act==='copy-pix'||act==='copy-coupon'){toast('Copiado (demonstração)')}
-  else if(act==='paid'){toast('Comprovante anexado. A loja confere e aprova.')}
-  else if(act==='wa-order'){toast('Na loja real, o pedido completo vai para o WhatsApp da loja.')}
+  else if(act==='paid'){state.proof=true;render();toast('Comprovante anexado. A loja confere e aprova.')}
+  else if(act==='wa-order'){toast('Pedido completo enviado ao WhatsApp da loja (demonstração)')}
   else if(act==='reorder'){state.cart[1]=(state.cart[1]||0)+6;state.cart[13]=(state.cart[13]||0)+1;go('carrinho');toast('Itens repetidos pelo preço atual')}
   else if(act==='track'){toast('Etapas do pedido com horário de cada mudança.')}
   else if(act==='hours'){toast('Hoje, das 09h às 00h · Aberto agora')}
