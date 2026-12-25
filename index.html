@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven Drinks Delivery — Prévia demonstrativa</title>
+<meta name="description" content="Prévia demonstrativa de catálogo online para adega, tabacaria e petiscos.">
+<style>
+:root{--amarelo:#ffc800;--preto:#171717;--fundo:#fffaf0;--cartao:#fff;--verde:#16a34a;--cinza:#6b7280}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--preto)}
+.topo{position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;padding:14px 16px;z-index:2}
+.marca{font-size:24px;font-weight:900;letter-spacing:-.5px}.marca b{color:#b8860b;font-size:30px}
+.status{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:5px 10px;font-weight:700;font-size:13px;margin-top:6px}
+.busca{width:100%;border:1px solid #ddd;border-radius:999px;padding:14px 16px;font-size:16px;margin-top:12px}
+main{max-width:980px;margin:auto;padding:16px}
+.aviso{background:#171717;color:#fff;border-radius:18px;padding:16px;margin:8px 0 16px}.aviso strong{color:var(--amarelo)}
+.abas{display:grid;grid-template-columns:1fr 1fr 1fr;background:#eee;border-radius:999px;padding:4px;margin:14px 0}
+.abas button{border:0;background:transparent;padding:12px;border-radius:999px;font-weight:800;cursor:pointer}.abas button.ativo{background:var(--amarelo)}
+.banner{background:linear-gradient(135deg,#171717,#4a3500);color:#fff;border-radius:24px;padding:24px;margin:16px 0}
+.banner h1{font-size:34px;line-height:1.05;margin:0 0 10px}.banner p{color:#fde68a;font-size:17px}
+.botao{background:var(--amarelo);border:0;border-radius:14px;padding:13px 18px;font-weight:900;cursor:pointer}
+.chips{display:flex;gap:8px;overflow:auto;padding:6px 0}.chip{white-space:nowrap;border:1px solid #ddd;background:#fff;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer}.chip.ativo{background:var(--amarelo);border-color:var(--amarelo)}
+h2{margin:26px 0 12px}.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.card{background:var(--cartao);border:1px solid #eee;border-radius:18px;padding:14px;box-shadow:0 4px 18px #0000000d}
+.emoji{font-size:52px;text-align:center;background:#fff7d6;border-radius:14px;padding:18px 0}.nome{font-weight:800;margin:12px 0 4px}.desc{color:var(--cinza);font-size:13px;min-height:32px}
+.preco{font-size:20px;font-weight:900;margin:8px 0}.add{width:100%}.qtd{display:flex;align-items:center;justify-content:space-between}.qtd button{width:36px;height:36px;border-radius:50%;border:0;background:var(--amarelo);font-size:20px;font-weight:900}
+.recursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.recurso{background:#fff;border-radius:18px;padding:16px;border:1px solid #eee}
+.carrinho{position:fixed;left:14px;right:14px;bottom:14px;max-width:700px;margin:auto;background:#171717;color:#fff;border-radius:18px;padding:14px;display:none;align-items:center;justify-content:space-between;box-shadow:0 10px 30px #0005}
+.rodape{text-align:center;color:var(--cinza);padding:36px 16px 110px}
+@media(max-width:560px){.banner h1{font-size:28px}.grade{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">SEVEN DRINKS <b>D</b>ELIVERY</div>
+  <span class="status">● Aberto agora · fecha às 00h</span>
+  <input class="busca" id="busca" placeholder="Buscar cerveja, breja, coca, copão, essência...">
+</header>
+<main>
+  <div class="aviso"><strong>Prévia demonstrativa</strong> — produtos e preços fictícios, só para mostrar como o sistema funciona.</div>
+  <div class="abas"><button class="ativo" onclick="aba(this,'Entrega em 30–45 min · taxa R$ 7,00 · mínimo R$ 20,00')">🚚 Entrega</button><button onclick="aba(this,'Retirada na loja · pronto em 15 min · sem taxa')">🛍️ Retirada</button><button onclick="aba(this,'Mapa e endereço da loja aparecem aqui no sistema completo')">📍 Mapa</button></div>
+  <p id="infoAba"><strong>Entrega em 30–45 min · taxa R$ 7,00 · mínimo R$ 20,00</strong></p>
+  <section class="banner"><h1>Bebidas, petiscos e tabacaria em um só lugar!</h1><p>Catálogo online, pedido pelo WhatsApp, Pix, cupons, fidelidade e acompanhamento por etapas.</p><button class="botao" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver ofertas</button></section>
+  <div class="chips" id="chips"></div>
+  <h2 id="produtos">Destaques</h2>
+  <section class="grade" id="grade"></section>
+  <h2>O que o sistema completo faz</h2>
+  <section class="recursos">
+    <div class="recurso">🤖 <strong>Assistente inteligente</strong><p>Conversa com o cliente, confere estoque, anota o pedido e manda a chave Pix.</p></div>
+    <div class="recurso">🧾 <strong>Pedido organizado</strong><p>Pagamento, confirmação e andamento por etapas, com notinha após pagar.</p></div>
+    <div class="recurso">📦 <strong>Estoque e fornecedores</strong><p>Alerta de acabando, reposição e pedido de costume pelo WhatsApp.</p></div>
+    <div class="recurso">🎄 <strong>Datas especiais</strong><p>Temas animados de Natal, Carnaval, Halloween e muito mais.</p></div>
+    <div class="recurso">💳 <strong>PDV e caixa</strong><p>Venda no balcão, troco, fiado, comandas e fechamento de caixa.</p></div>
+    <div class="recurso">🎁 <strong>Cupons e fidelidade</strong><p>Pontos, combos, promoções e cliente voltando para comprar.</p></div>
+  </section>
+  <p class="rodape">Seven Drinks Delivery — Adega e Tabacaria<br>Prévia para apresentação. Venda de bebidas alcoólicas e tabacaria somente para maiores de 18 anos.</p>
+</main>
+<div class="carrinho" id="carrinho"><span id="resumo"></span><button class="botao" onclick="alert('Na loja de verdade, aqui o pedido vai para o WhatsApp com tudo preenchido.')">Pedir no WhatsApp</button></div>
+<script>
+const produtos=[
+{nome:'Heineken Lata 350ml',cat:'Bebidas',preco:6.49,emoji:'🍺',desc:'Cerveja gelada, pronta para entrega.'},
+{nome:'Coca-Cola 2L',cat:'Bebidas',preco:12.99,emoji:'🥤',desc:'Refrigerante para acompanhar o pedido.'},
+{nome:'Copão com gelo saborizado',cat:'Bebidas',preco:19.90,emoji:'🧊',desc:'Monte do seu jeito com complementos.'},
+{nome:'Amendoim torrado 500g',cat:'Petiscos',preco:14.90,emoji:'🥜',desc:'Petisco clássico para acompanhar.'},
+{nome:'Batata chips grande',cat:'Petiscos',preco:11.90,emoji:'🍟',desc:'Crocante e pronta para compartilhar.'},
+{nome:'Chocolate ao leite',cat:'Petiscos',preco:8.90,emoji:'🍫',desc:'Doce para fechar o pedido.'},
+{nome:'Carvão para narguilé',cat:'Tabacaria',preco:24.90,emoji:'🔥',desc:'Produto de tabacaria. Venda +18.'},
+{nome:'Essência premium',cat:'Tabacaria',preco:17.90,emoji:'💨',desc:'Sabores variados. Venda +18.'},
+{nome:'Kit churrasco',cat:'Combos',preco:89.90,emoji:'🥩',desc:'Combo demonstrativo para o fim de semana.'}];
+let cat='Todos',qtd={};
+const cats=['Todos',...new Set(produtos.map(p=>p.cat))];
+function dinheiro(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function aba(el,txt){document.querySelectorAll('.abas button').forEach(b=>b.classList.remove('ativo'));el.classList.add('ativo');document.getElementById('infoAba').innerHTML='<strong>'+txt+'</strong>'}
+function renderChips(){document.getElementById('chips').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'ativo':''}" onclick="cat='${c}';render()">${c}</button>`).join('')}
+function mudar(i,d){qtd[i]=Math.max(0,(qtd[i]||0)+d);render()}
+function render(){renderChips();const busca=document.getElementById('busca').value.toLowerCase();
+const lista=produtos.map((p,i)=>({...p,i})).filter(p=>(cat==='Todos'||p.cat===cat)&&p.nome.toLowerCase().includes(busca));
+document.getElementById('grade').innerHTML=lista.map(p=>`<article class="card"><div class="emoji">${p.emoji}</div><div class="nome">${p.nome}</div><div class="desc">${p.desc}</div><div class="preco">${dinheiro(p.preco)}</div>${qtd[p.i]?`<div class="qtd"><button onclick="mudar(${p.i},-1)">−</button><strong>${qtd[p.i]}</strong><button onclick="mudar(${p.i},1)">+</button></div>`:`<button class="botao add" onclick="mudar(${p.i},1)">Adicionar</button>`}</article>`).join('')||'<p>Nenhum produto encontrado nesta prévia.</p>';
+let itens=0,total=0;produtos.forEach((p,i)=>{itens+=qtd[i]||0;total+=(qtd[i]||0)*p.preco});
+const c=document.getElementById('carrinho');c.style.display=itens?'flex':'none';document.getElementById('resumo').textContent=itens+' item(ns) · '+dinheiro(total)}
+document.getElementById('busca').addEventListener('input',render);render();
+</script>
+</body>
+</html>
